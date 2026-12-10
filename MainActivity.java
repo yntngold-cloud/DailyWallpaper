@@ -83,6 +83,14 @@ public class MainActivity extends Activity {
         });
         root.addView(now);
 
+        TextView credit = new TextView(this);
+        credit.setText("פותח על ידי y.g");
+        credit.setGravity(Gravity.CENTER);
+        credit.setTextSize(13);
+        credit.setTextColor(0xFF888888);
+        credit.setPadding(0, 40, 0, 0);
+        root.addView(credit);
+
         ScrollView sv = new ScrollView(this);
         sv.addView(root);
         setContentView(sv);

@@ -6,16 +6,7 @@ import android.content.Intent;
 
 public class AlarmReceiver extends BroadcastReceiver {
     @Override
-    public void onReceive(final Context context, Intent intent) {
-        final PendingResult result = goAsync();
-        new Thread(new Runnable() {
-            public void run() {
-                try {
-                    WallpaperChanger.change(context.getApplicationContext());
-                } finally {
-                    result.finish();
-                }
-            }
-        }).start();
+    public void onReceive(Context context, Intent intent) {
+        Scheduler.runAsync(context, goAsync());
     }
 }

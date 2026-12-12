@@ -4,10 +4,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+/** רץ אחרי הפעלת הטלפון ואחרי כל ביטול נעילה: משלים החלפה שהוחמצה ומתזמן מחדש. */
 public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        // אחרי הפעלה מחדש של הטלפון צריך לתזמן מחדש
-        Scheduler.schedule(context);
+        Scheduler.runAsync(context, goAsync());
     }
 }
